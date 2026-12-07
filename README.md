@@ -72,14 +72,18 @@ The client verifies that a release was signed by the embedded public key and tha
 
 ## North suite modules
 
-These modules are server-side and are **not included** in this repository:
+These are catalog descriptions of the wider North suite. Their implementations are server-side and are **not included** in this repository.
 
-- Bot Host Studio
-- File Combiner
-- Roblox Lookup
-- URL Cleaner
+| Module | Description |
+| --- | --- |
+| North Verifier Bot | Separate Telegram authentication service for one-time codes and account/device approval. |
+| Bot Host Studio | Dashboard for viewing hosted-bot status and managing service operations. |
+| File Combiner | Batch utility for consolidating and organizing text files. |
+| Roblox Lookup | Looks up and summarizes public Roblox profile information. |
+| URL Cleaner | Normalizes and filters URL/domain entries in text. |
 
 Local input/output files, account data, service configuration, and release-signing materials are also excluded.
+Screenshots are not included: these server-side interfaces are not part of this client repository, so images here would not show the actual tools.
 
 ## Repository scope
 
