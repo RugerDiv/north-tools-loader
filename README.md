@@ -11,15 +11,60 @@ North Tools Loader is a cross-platform Python client for North's signed release 
 - Stores session, device, and anti-rollback state under `~/.north_tools`.
 - Supports Windows, Linux, macOS, and Termux, provided a compatible Python runtime and internet connection are available.
 
-## Run locally
+## Install on Windows with VS Code
 
-Use Python 3 and run the client from a terminal:
+### Install prerequisites
+
+- [Python 3.12 for Windows](https://www.python.org/downloads/windows/). In the installer, enable **Add Python to PATH**.
+- [Git for Windows](https://git-scm.com/download/win).
+- [Visual Studio Code](https://code.visualstudio.com/Download). The [Microsoft Python extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python) is optional.
+
+### Clone and run
+
+Open PowerShell or VS Code's integrated terminal and run:
 
 ```powershell
+git clone https://github.com/RugerDiv/north-tools-loader.git
+cd north-tools-loader
+py -3.12 north.py
+```
+
+To use VS Code, choose **File > Open Folder**, select `north-tools-loader`, then open **Terminal > New Terminal** and run `py -3.12 north.py`. If the `py` launcher is unavailable, try `python north.py`.
+
+To update later, run `git pull origin main` from the `north-tools-loader` folder.
+
+## Install on Termux
+
+Install Termux from its [official project](https://github.com/termux/termux-app). In Termux, install Git and Python, clone the repo, then run the client:
+
+```sh
+pkg update
+pkg install git python
+git clone https://github.com/RugerDiv/north-tools-loader.git
+cd north-tools-loader
 python north.py
 ```
 
-The client needs an internet connection to contact the release service. Authentication and account approval are handled by that service; this repository does not distribute access keys or publisher credentials. Runtime dependencies are pinned in the client and may be installed by it after release verification.
+Keep the cloned folder in Termux's home directory; shared-storage setup is not required.
+To update later, return to that folder with `cd north-tools-loader` and run `git pull origin main`.
+
+## Update to the latest client
+
+From inside the cloned `north-tools-loader` folder on Windows, VS Code's terminal, or Termux, run:
+
+```sh
+git pull origin main
+```
+
+This updates the client source. If you downloaded a ZIP instead of cloning, download and extract the latest ZIP again; `git pull` requires a clone.
+
+## First run and access
+
+The client needs Python, `pip`, and an internet connection. It may install its pinned runtime dependencies after verifying the signed release. Authentication and approval are handled by the service; this repository does not issue access keys or include publisher credentials.
+
+### North Verifier Bot
+
+The loader uses the separate North Verifier Bot/service for one-time authentication and account/device approval. The bot source, hosting setup, and deployment configuration are not part of this client repository, so this repo cannot install or self-host the bot. This repo documents the client only.
 
 ## Release trust
 
