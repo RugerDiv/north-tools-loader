@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.north_tools/
+*.bak
+*.enc
+publisher_keys.json
