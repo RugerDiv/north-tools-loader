@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="340" viewBox="0 0 960 340" role="img" aria-labelledby="title description">
+  <title id="title">North Tools Loader install and update workflow</title>
+  <desc id="description">Clone the GitHub repository, run the Python client on Windows or Termux, then pull later client updates with Git.</desc>
+  <rect width="960" height="340" rx="24" fill="#08100e"/>
+  <text x="40" y="46" fill="#49e6b1" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2">NORTH TOOLS LOADER / V1.1.8</text>
+  <text x="40" y="76" fill="#edf7f4" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">Clone, run, and keep the client updated</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="32" y="106" width="280" height="172" rx="18" fill="#101d19" stroke="#285b4a" stroke-width="1.5"/>
+    <circle cx="64" cy="142" r="17" fill="#153e31"/>
+    <text x="64" y="147" text-anchor="middle" fill="#49e6b1" font-size="13" font-weight="700">01</text>
+    <text x="91" y="147" fill="#edf7f4" font-size="18" font-weight="700">Clone the repo</text>
+    <text x="54" y="194" fill="#9db5ae" font-size="13">Get the current client from GitHub</text>
+    <text x="54" y="224" fill="#49e6b1" font-family="Consolas, monospace" font-size="12">git clone https://github.com/</text>
+    <text x="54" y="246" fill="#49e6b1" font-family="Consolas, monospace" font-size="12">RugerDiv/north-tools-loader.git</text>
+
+    <rect x="340" y="106" width="280" height="172" rx="18" fill="#101d19" stroke="#285b4a" stroke-width="1.5"/>
+    <circle cx="372" cy="142" r="17" fill="#153e31"/>
+    <text x="372" y="147" text-anchor="middle" fill="#49e6b1" font-size="13" font-weight="700">02</text>
+    <text x="399" y="147" fill="#edf7f4" font-size="18" font-weight="700">Run the client</text>
+    <text x="362" y="194" fill="#9db5ae" font-size="13">Windows / VS Code</text>
+    <text x="362" y="216" fill="#49e6b1" font-family="Consolas, monospace" font-size="13">py -3.12 north.py</text>
+    <text x="362" y="245" fill="#9db5ae" font-size="13">Termux: python north.py</text>
+
+    <rect x="648" y="106" width="280" height="172" rx="18" fill="#101d19" stroke="#285b4a" stroke-width="1.5"/>
+    <circle cx="680" cy="142" r="17" fill="#153e31"/>
+    <text x="680" y="147" text-anchor="middle" fill="#49e6b1" font-size="13" font-weight="700">03</text>
+    <text x="707" y="147" fill="#edf7f4" font-size="18" font-weight="700">Pull updates</text>
+    <text x="670" y="194" fill="#9db5ae" font-size="13">Run inside the cloned folder</text>
+    <text x="670" y="229" fill="#49e6b1" font-family="Consolas, monospace" font-size="14">git pull origin main</text>
+  </g>
+
+  <g fill="none" stroke="#49e6b1" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+    <path d="M317 190h16m-6-6 6 6-6 6"/>
+    <path d="M625 190h16m-6-6 6 6-6 6"/>
+  </g>
+  <text x="480" y="318" text-anchor="middle" fill="#81978f" font-family="Segoe UI, Arial, sans-serif" font-size="12">Run commands from the repository folder · Internet access is required</text>
+</svg>
