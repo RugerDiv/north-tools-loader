@@ -1,15 +1,15 @@
 # North Tools Loader
 
-North Tools Loader is a cross-platform Python client for North's signed release service. This repository contains the current client source, **v1.1.8** (`north.py`); it does not contain the service backend or server-side tool modules.
+North Tools Loader **v1.1.8** is a cross-platform Python launcher for signed software releases on Windows, Linux, macOS, and Android/Termux. It verifies release signatures with Ed25519, checks SHA-256 hashes, validates pinned Python dependencies, and blocks rollback to older signed releases. This repository contains the client source only; the release service and server-side tools are separate.
 
-## What the client does
+## Features
 
-- Verifies a downloaded release's SHA-256 digest and Ed25519 signature before using it.
+- Verifies downloaded releases with an Ed25519 digital signature and SHA-256 checksum before execution.
 - Enforces response and decompressed-payload size limits.
-- Rejects invalid versions and signed releases older than the locally recorded version.
-- Installs pinned runtime dependencies only after the release signature is verified, then checks the installed package metadata and file hash.
+- Rejects invalid versions and blocks signed-release rollback.
+- Installs pinned `requests==2.32.3` and `flask==3.0.3` dependencies only after release verification, then checks installed package metadata and file integrity.
 - Stores session, device, and anti-rollback state under `~/.north_tools`.
-- Supports Windows, Linux, macOS, and Termux, provided a compatible Python runtime and internet connection are available.
+- Supports Windows, Linux, macOS, and Android/Termux with a compatible Python runtime and internet connection.
 
 ## Install on Windows with VS Code
 
