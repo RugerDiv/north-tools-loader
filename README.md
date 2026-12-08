@@ -6,6 +6,12 @@
 
 North Tools Loader **v1.1.8** is a cross-platform Python launcher for signed software releases on Windows, Linux, macOS, and Android/Termux. It verifies release signatures with Ed25519, checks SHA-256 hashes, validates pinned Python dependencies, and blocks rollback to older signed releases. This repository contains the client source only; the release service and server-side tools are separate.
 
+## Product video
+
+[Watch the 30-second North Tools Loader ad](assets/north-tools-cinematic.mp4).
+
+![North Tools Loader ad poster](assets/north-tools-cinematic-poster.jpg)
+
 ## Features
 
 - Verifies downloaded releases with an Ed25519 digital signature and SHA-256 checksum before execution.
