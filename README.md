@@ -85,7 +85,7 @@ On each run, the client fetches a signed runtime body from the release service. 
 
 ### North Verifier Bot
 
-The loader uses the separate [North Verifier](https://github.com/RugerDiv/north-verifier-worker) service for account authentication and device approval. It sends a short-lived, single-use code to Telegram, verifies the code, and creates a device-bound session that the loader uses to request signed releases.
+The loader uses the separate North Verifier service for account authentication and device approval. It sends a short-lived, single-use code to Telegram, verifies the code, and creates a device-bound session that the loader uses to request signed releases.
 
 The verifier also:
 
@@ -119,7 +119,7 @@ North is a group of separate services and local tools. The loader is the signed 
 
 | Module | Status | What it does |
 | --- | --- | --- |
-| [North Verifier](https://github.com/RugerDiv/north-verifier-worker) | Live | Telegram authentication, device approval, account access, security logs, announcements, and signed release delivery. |
+| North Verifier | Live | Telegram authentication, device approval, account access, security logs, announcements, and signed release delivery. |
 | North Loader | Live | Signed client launcher, integrity checks, update handling, and anti-rollback protection. |
 | URL Cleaner | Live | Cleans, normalizes, filters, deduplicates, sorts, merges, and splits URL or credential lists locally. |
 | Roblox Lookup | Live | Resolves public Roblox profiles and exports filtered account, social, group, badge, collectible, and avatar data. |
