@@ -85,7 +85,19 @@ On each run, the client fetches a signed runtime body from the release service. 
 
 ### North Verifier Bot
 
-The loader uses the separate North Verifier Bot/service for one-time authentication and account/device approval. The bot source, hosting setup, and deployment configuration are not part of this client repository, so this repo cannot install or self-host the bot. This repo documents the client only.
+The loader uses the separate [North Verifier](https://github.com/RugerDiv/north-verifier-worker) service for account authentication and device approval. It sends a short-lived, single-use code to Telegram, verifies the code, and creates a device-bound session that the loader uses to request signed releases.
+
+The verifier also:
+
+- Limits code requests to three per hour.
+- Keeps verification codes and session tokens hashed.
+- Binds approved access to one device.
+- Revokes sessions when a user logs out or is suspended.
+- Reviews tool access requests and records security events.
+- Delivers signed loader and tool releases.
+- Sends update announcements and release notices.
+
+The verifier source, database, credentials, deployment configuration, and signing material are not included here. This repository cannot install or self-host the verifier service.
 
 ## Release trust
 
@@ -101,20 +113,43 @@ The client verifies that a release was signed by the embedded public key and tha
 | Dependency installation or verification fails | Check internet access and that the virtual environment is active, then rerun the client. Do not bypass its package or signature checks. |
 | Account approval is pending | Approval is controlled by the separate service; this client repository cannot approve accounts or issue keys. |
 
-## North suite modules
+## North modules
 
-These are catalog descriptions of the wider North suite. Their implementations are server-side and are **not included** in this repository.
+North is a group of separate services and local tools. The loader is the signed client entry point; the modules below are **not included** in this repository.
 
-| Module | Description |
-| --- | --- |
-| North Verifier Bot | Separate Telegram authentication service for one-time codes and account/device approval. |
-| Bot Host Studio | Dashboard for viewing hosted-bot status and managing service operations. |
-| File Combiner | Batch utility for consolidating and organizing text files. |
-| Roblox Lookup | Looks up and summarizes public Roblox profile information. |
-| URL Cleaner | Normalizes and filters URL/domain entries in text. |
+| Module | Status | What it does |
+| --- | --- | --- |
+| [North Verifier](https://github.com/RugerDiv/north-verifier-worker) | Live | Telegram authentication, device approval, account access, security logs, announcements, and signed release delivery. |
+| North Loader | Live | Signed client launcher, integrity checks, update handling, and anti-rollback protection. |
+| URL Cleaner | Live | Cleans, normalizes, filters, deduplicates, sorts, merges, and splits URL or credential lists locally. |
+| Roblox Lookup | Live | Resolves public Roblox profiles and exports filtered account, social, group, badge, collectible, and avatar data. |
+| Bot Host Studio | Live | Hosts and supervises Telegram bots, manages environment variables and databases, repairs crashes, and rolls back versions. |
+| File Combiner | Live | Combines local text, CSV, log, or combo files with filtering, deduplication, sorting, shuffling, and splitting. |
+| Combo & Dedupe Lab | Planned | Splits combo files, applies password policies, and removes duplicates across files. |
+| Domain Intelligence | Planned | Extracts domains, groups TLDs, adds categories, and exports custom result formats. |
+| Structured Log Parser | Planned | Parses large logs with reusable regex presets and exports clean structured results. |
 
-Local input/output files, account data, service configuration, and release-signing materials are also excluded.
-Screenshots are not included: these server-side interfaces are not part of this client repository, so images here would not show the actual tools.
+### URL Cleaner
+
+Runs locally in terminal or browser mode. It can extract URLs and domains, normalize protocol and path components, preserve login/password formats, remove duplicates, apply include/exclude filters, sort or merge output, and split results.
+
+### Roblox Lookup
+
+Processes usernames or lists in batches. It resolves public profiles, collects account-age and social metadata, applies filters, resumes interrupted jobs, exports TXT/CSV/JSONL results, and can send optional Telegram progress updates.
+
+### Bot Host Studio
+
+Runs on the user's machine and manages Telegram bots. It discovers entry points, installs missing Python packages, repairs package conflicts, restarts crashed bots, shows logs and uptime, edits environment variables, browses SQLite or JSON data, snapshots versions, and rolls back deployments.
+
+### File Combiner
+
+Processes local text and list files. It can scan folders recursively, preserve or sort input order, remove exact or case-insensitive duplicates, trim whitespace, add headers or prefixes, include or exclude keywords, shuffle output, and split results by line count or megabytes.
+
+### Planned modules
+
+Combo & Dedupe Lab, Domain Intelligence, and Structured Log Parser are catalog entries only. They are not available for download or access until the North Verifier lists them as active.
+
+Local input/output files, account data, service configuration, private databases, and release-signing materials are excluded. Screenshots are not included because the server-side interfaces are not part of this client repository.
 
 ## Repository scope
 
