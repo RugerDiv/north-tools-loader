@@ -115,29 +115,37 @@ North is a group of separate services and local tools. The loader is the signed 
 | --- | --- | --- |
 | North Verifier | Live | Telegram authentication, device approval, account access, security logs, announcements, and signed release delivery. |
 | North Loader | Live | Signed client launcher, integrity checks, update handling, and anti-rollback protection. |
-| URL Cleaner | Live | Cleans, normalizes, filters, deduplicates, sorts, merges, and splits URL or credential lists locally. |
-| Roblox Lookup | Live | Resolves public Roblox profiles and exports filtered account, social, group, badge, collectible, and avatar data. |
-| Bot Host Studio | Live | Hosts and supervises Telegram bots, manages environment variables and databases, repairs crashes, and rolls back versions. |
-| File Combiner | Live | Combines local text, CSV, log, or combo files with filtering, deduplication, sorting, shuffling, and splitting. |
+| [URL Cleaner](docs/tools/url-cleaner.md) | Live | Cleans, normalizes, filters, deduplicates, sorts, merges, and splits URL or credential lists locally. |
+| [Roblox Lookup](docs/tools/roblox-lookup.md) | Live | Resolves public Roblox profiles and exports filtered account, social, group, badge, collectible, and avatar data. |
+| [Bot Host Studio](docs/tools/bot-host-studio.md) | Live | Hosts and supervises Telegram bots, manages environment variables and databases, repairs crashes, and rolls back versions. |
+| [File Combiner](docs/tools/file-combiner.md) | Live | Combines local text, CSV, log, or combo files with filtering, deduplication, sorting, shuffling, and splitting. |
 | Combo & Dedupe Lab | Planned | Splits combo files, applies password policies, and removes duplicates across files. |
 | Domain Intelligence | Planned | Extracts domains, groups TLDs, adds categories, and exports custom result formats. |
 | Structured Log Parser | Planned | Parses large logs with reusable regex presets and exports clean structured results. |
 
 ### URL Cleaner
 
-Runs locally in terminal or browser mode. It can extract URLs and domains, normalize protocol and path components, preserve login/password formats, remove duplicates, apply include/exclude filters, sort or merge output, and split results.
+URL Cleaner v1.2.17 runs locally in terminal or browser mode. It supports ten output formats, URL normalization, exact or case-insensitive deduplication, garbage filtering, keyword filters, password-length rules, merged or separate output, and adjustable worker, chunk, buffer, and process-priority settings.
+
+[Read the complete URL Cleaner documentation](docs/tools/url-cleaner.md).
 
 ### Roblox Lookup
 
-Processes usernames or lists in batches. It resolves public profiles, collects account-age and social metadata, applies filters, resumes interrupted jobs, exports TXT/CSV/JSONL results, and can send optional Telegram progress updates.
+Roblox Lookup v1.0.18 processes usernames or lists in batches. It supports format-aware pre-cleaning, six input modes, full/fast/custom enrichment presets, account and social filters, resumable background jobs, four export formats, sorting, and optional Telegram notifications.
+
+[Read the complete Roblox Lookup documentation](docs/tools/roblox-lookup.md).
 
 ### Bot Host Studio
 
-Runs on the user's machine and manages Telegram bots. It discovers entry points, installs missing Python packages, repairs package conflicts, restarts crashed bots, shows logs and uptime, edits environment variables, browses SQLite or JSON data, snapshots versions, and rolls back deployments.
+Bot Host Studio v1.0.14 runs on the user's machine and manages Telegram bots. It includes a live dashboard, crash watchdog, deterministic repair, optional AI-assisted repair, environment-variable management, SQLite and JSON tools, version snapshots, rollback, and background task tracking.
+
+[Read the complete Bot Host Studio documentation](docs/tools/bot-host-studio.md).
 
 ### File Combiner
 
-Processes local text and list files. It can scan folders recursively, preserve or sort input order, remove exact or case-insensitive duplicates, trim whitespace, add headers or prefixes, include or exclude keywords, shuffle output, and split results by line count or megabytes.
+File Combiner v1.0.16 processes local text and list files. It supports recursive folder scans, six input-file ordering modes, exact or case-insensitive deduplication, include/exclude filters, line sorting or shuffling, prefix/suffix and file-header formatting, output limits, and splitting by line count or megabytes.
+
+[Read the complete File Combiner documentation](docs/tools/file-combiner.md).
 
 ### Planned modules
 
